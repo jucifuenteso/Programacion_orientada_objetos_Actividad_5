@@ -55,7 +55,7 @@ class InterfazNomina:
 
     def __init__(self, root):
         self.root = root
-        self.root.title("Sistema de Cálculo de Nómina - UNAL")
+        self.root.title("Sistema de Calculo de Nomina - UNAL")
         self.root.geometry("600x450")
         
         # Lista para almacenar los objetos Empleado (Controlador de datos)
@@ -92,7 +92,7 @@ class InterfazNomina:
         
         ttk.Label(
             self.frame_principal, 
-            text="Bienvenido al Sistema de Nómina UNAL", 
+            text="Bienvenido al Sistema de Nomina UNAL", 
             font=('Helvetica', 16, 'bold')
         ).pack(pady=(50, 10))
         
@@ -109,28 +109,28 @@ class InterfazNomina:
 
     # --- FUNCIONALIDAD: Agregar Empleado ---
     def abrir_dialogo_agregar(self):
-        """Abre un diálogo modal para ingresar los datos del empleado."""
+        """Abre un dialogo modal para ingresar los datos del empleado."""
         dialogo = DialogoAgregarEmpleado(self.root, self)
         self.root.wait_window(dialogo)
 
     def agregar_empleado_a_lista(self, datos_empleado):
-        """Recibe los datos del diálogo, crea el objeto y lo añade a la lista."""
+        """Recibe los datos del dialogo, crea el objeto y lo añade a la lista."""
         try:
             nuevo_empleado = Empleado(*datos_empleado)
             self.empleados.append(nuevo_empleado)
-            messagebox.showinfo("Éxito", "Empleado agregado correctamente.")
+            messagebox.showinfo("exito", "Empleado agregado correctamente.")
         except ValueError as e:
-            messagebox.showerror("Error de Validación", str(e))
+            messagebox.showerror("Error de Validacion", str(e))
 
     # --- FUNCIONALIDAD: Calcular Nómina ---
     def abrir_dialogo_nomina(self):
         """
         Genera una ventana con formato tabla que muestra los empleados, 
-        su sueldo calculado y el total de la nómina.
+        su sueldo calculado y el total de la nomina.
         """
         self._limpiar_ventana()
         
-        frame_nomina = ttk.LabelFrame(self.root, text=" Resumen de Nómina ", padding=15)
+        frame_nomina = ttk.LabelFrame(self.root, text=" Resumen de Nomina ", padding=15)
         frame_nomina.pack(fill="both", expand=True, padx=20, pady=20)
 
         # Creacion de la Tabla (Treeview)
@@ -176,22 +176,22 @@ class InterfazNomina:
             messagebox.showwarning("Sin datos", "No hay empleados para generar la nómina.")
             return
 
-        # Cuadro de diálogo para seleccionar ubicación
+        # Cuadro de diálogo para seleccionar ubicacion
         archivo_destino = filedialog.asksaveasfilename(
             defaultextension=".txt",
-            initialfile="Nómina.txt",
-            title="Guardar archivo de nómina",
+            initialfile="Nomina.txt",
+            title="Guardar archivo de nomina",
             filetypes=(("Archivos de texto", "*.txt"), ("Todos los archivos", "*.*")),
             initialdir=os.path.expanduser("~") # Inicia en la carpeta del usuario
         )
 
         if not archivo_destino:
-            return # Usuario canceló
+            return # Usuario cancelo
 
         try:
             with open(archivo_destino, "w", encoding="utf-8") as f:
                 f.write("=" * 40 + "\n")
-                f.write("   REPORTE GENERAL DE NÓMINA   \n")
+                f.write("   REPORTE GENERAL DE NOMINA   \n")
                 f.write("=" * 40 + "\n\n")
                 
                 total_empresa = 0.0
@@ -203,15 +203,15 @@ class InterfazNomina:
                 f.write(f"TOTAL GLOBAL A PAGAR: ${total_empresa:,.2f}\n")
                 f.write("=" * 40 + "\n")
 
-            messagebox.showinfo("Éxito", f"Nómina guardada correctamente en:\n{archivo_destino}")
+            messagebox.showinfo("Exito", f"Nómina guardada correctamente en:\n{archivo_destino}")
             
         except Exception as e:
             messagebox.showerror("Error al guardar", f"No se pudo guardar el archivo:\n{e}")
 
 
-# --- CLASE DIÁLOGO SECUNDARIO: DialogoAgregarEmpleado ---
+# --- CLASE DIALOGO SECUNDARIO: DialogoAgregarEmpleado ---
 class DialogoAgregarEmpleado(Dialog):
-    """Diálogo modal para el formulario de ingreso de empleado."""
+    """Dialogo modal para el formulario de ingreso de empleado."""
 
     def __init__(self, parent, controlador_principal):
         self.controlador = controlador_principal
@@ -249,7 +249,7 @@ class DialogoAgregarEmpleado(Dialog):
             self.listbox_cargo.insert(tk.END, cargo)
         self.listbox_cargo.selection_set(0) # Seleccionar el primero por defecto
 
-        # --- Selección de Género (Equivalente a JCheckBox) ---
+        # --- Seleccion de Genero (Equivalente a JCheckBox) ---
         ttk.Label(master, text="Género:").grid(row=3, column=0, padx=10, pady=5, sticky="w")
         
         frame_genero = ttk.Frame(master)
@@ -266,12 +266,12 @@ class DialogoAgregarEmpleado(Dialog):
         # usamos Entry y validaremos al crear el objeto Empleado.
         
         # Salario por día
-        ttk.Label(master, text="Salario por día ($):").grid(row=4, column=0, padx=10, pady=5, sticky="w")
+        ttk.Label(master, text="Salario por dia ($):").grid(row=4, column=0, padx=10, pady=5, sticky="w")
         self.entry_salario_dia = ttk.Entry(master)
         self.entry_salario_dia.grid(row=4, column=1, padx=10, pady=5, sticky="ew")
 
         # Días trabajados (0-31)
-        ttk.Label(master, text="Días trabajados (1-31):").grid(row=5, column=0, padx=10, pady=5, sticky="w")
+        ttk.Label(master, text="Dias trabajados (1-31):").grid(row=5, column=0, padx=10, pady=5, sticky="w")
         # Usamos un Spinbox estándar de tkinter para restringir el rango
         self.spin_dias = ttk.Spinbox(master, from_=1, to=31, state="readonly")
         self.spin_dias.set(1)
